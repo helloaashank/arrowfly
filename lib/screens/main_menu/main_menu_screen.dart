@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../core/app_colors.dart';
@@ -12,9 +11,8 @@ import '../../data/models/level.dart';
 import '../../widgets/maze_background.dart';
 import '../../ads/ad_manager.dart';
 import '../../core/audio_manager.dart';
-import 'dart:io';
 import 'package:flutter/foundation.dart';
-import 'package:in_app_update/in_app_update.dart';
+import '../../core/fonts.dart';
 
 class MainMenuScreen extends StatefulWidget {
   const MainMenuScreen({super.key});
@@ -40,7 +38,6 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
       _offerStreakSaveThenRecord();
       _preWarmLevels();
       _scrollToCurrentLevel(animate: false);
-      _checkPlayStoreUpdate();
     });
   }
 
@@ -61,24 +58,24 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
             Icon(LucideIcons.flame, color: AppColors.streakFire),
             const SizedBox(width: 8),
             Text('Save your streak?',
-                style: GoogleFonts.nunito(
+                style: AppFonts.nunito(
                     fontWeight: FontWeight.w900, color: AppColors.textPrimary)),
           ]),
           content: Text(
             'You missed a day and your $broken-day streak ended. Watch a short video to keep it going.',
-            style: GoogleFonts.nunito(color: AppColors.textSecondary),
+            style: AppFonts.nunito(color: AppColors.textSecondary),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
               child: Text('Let it go',
-                  style: GoogleFonts.nunito(color: AppColors.textSecondary)),
+                  style: AppFonts.nunito(color: AppColors.textSecondary)),
             ),
             FilledButton.icon(
               onPressed: () => Navigator.pop(ctx, true),
               icon: const Icon(LucideIcons.clapperboard, size: 18),
               label: Text('Watch & Save',
-                  style: GoogleFonts.nunito(fontWeight: FontWeight.w800)),
+                  style: AppFonts.nunito(fontWeight: FontWeight.w800)),
             ),
           ],
         ),
@@ -139,14 +136,14 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(title,
-                              style: GoogleFonts.nunito(
+                              style: AppFonts.nunito(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w900,
                                   color: AppColors.textPrimary)),
                           Text(subtitle,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: GoogleFonts.nunito(
+                              style: AppFonts.nunito(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.textSecondary)),
@@ -200,13 +197,13 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
               Icon(icon, color: color, size: 18),
               const SizedBox(width: 5),
               Text(value,
-                  style: GoogleFonts.nunito(
+                  style: AppFonts.nunito(
                       fontSize: 16,
                       fontWeight: FontWeight.w900,
                       color: AppColors.textPrimary)),
             ]),
             Text(label,
-                style: GoogleFonts.nunito(
+                style: AppFonts.nunito(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textSecondary)),
@@ -305,23 +302,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
     }
   }
 
-  Future<void> _checkPlayStoreUpdate() async {
-    if (kIsWeb || !Platform.isAndroid) return;
-
-    try {
-      final info = await InAppUpdate.checkForUpdate();
-      if (info.updateAvailability == UpdateAvailability.updateAvailable) {
-        if (info.immediateUpdateAllowed) {
-          await InAppUpdate.performImmediateUpdate();
-        } else if (info.flexibleUpdateAllowed) {
-          await InAppUpdate.startFlexibleUpdate();
-          await InAppUpdate.completeFlexibleUpdate();
-        }
-      }
-    } catch (e) {
-      debugPrint('Play Store update check failed: $e');
-    }
-  }
+  // Poki build: no Play Store in-app update (external request).
 
   String _getDifficultyLabel(int levelNum) {
     final type = AppConstants.levelTypeFor(levelNum);
@@ -379,7 +360,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                               const SizedBox(width: 6),
                               Text(
                                 '${progress.coins}',
-                                style: GoogleFonts.nunito(
+                                style: AppFonts.nunito(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w900,
                                   color: AppColors.textPrimary,
@@ -439,10 +420,10 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
 
                   const Spacer(flex: 2),
 
-                  // ── Center Title "ARROW ESCAPE" ──
+                  // ── Center Title "arrowescape" ──
                   Text(
                     AppConstants.appName,
-                    style: GoogleFonts.nunito(
+                    style: AppFonts.nunito(
                       fontSize: 40,
                       fontWeight: FontWeight.w900,
                       color: AppColors.textPrimary,
@@ -540,27 +521,27 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
             if (!isUnlocked) {
               bubbleColor = isDark
                   ? const Color(0xFF262B50)
-                  : const Color(0xFFD3CFC9); // Dark green-gray vs Grey
+                  : const Color(0xFFFFE0B2); // Locked: navy (dark) / peach (light)
               textColor = isDark
                   ? const Color(0xFF6B74A8)
-                  : const Color(0xFF8B7365).withValues(alpha: 0.5);
+                  : const Color(0xFF90A4AE).withValues(alpha: 0.5);
             } else if (type == LevelType.god) {
-              bubbleColor = const Color(0xFFB33939); // Red for God levels
+              bubbleColor = const Color(0xFFD32F2F); // Red for God levels
               textColor = Colors.white;
             } else if (type == LevelType.boss) {
-              bubbleColor = const Color(0xFF8E44AD); // Purple for Boss levels
+              bubbleColor = const Color(0xFF8E24AA); // Purple for Boss levels
               textColor = Colors.white;
             } else {
               bubbleColor = isCurrent
-                  ? (isDark ? const Color(0xFF7C8CFF) : const Color(0xFFC08255))
+                  ? (isDark ? const Color(0xFF7C8CFF) : const Color(0xFFFB8C00))
                   : (isDark
                       ? const Color(0xFF353C6B)
-                      : const Color(0xFFE6DCC8));
+                      : const Color(0xFFC8E6C9));
               textColor = isCurrent
                   ? Colors.white
                   : (isDark
                       ? const Color(0xFFF1F3FF)
-                      : const Color(0xFF8B7365));
+                      : const Color(0xFF90A4AE));
             }
 
             return Container(
@@ -579,7 +560,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                               ? Colors.transparent
                               : (isDark
                                   ? const Color(0xFF262B50)
-                                  : const Color(0xFFE5DEC9)),
+                                  : const Color(0xFFBBDEFB)),
                         ),
                       ),
                       SizedBox(width: size),
@@ -590,7 +571,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                               ? Colors.transparent
                               : (isDark
                                   ? const Color(0xFF262B50)
-                                  : const Color(0xFFE5DEC9)),
+                                  : const Color(0xFFBBDEFB)),
                         ),
                       ),
                     ],
@@ -615,7 +596,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                           SnackBar(
                             content: Text(
                               'Level $lvl is locked!',
-                              style: GoogleFonts.nunito(
+                              style: AppFonts.nunito(
                                 fontWeight: FontWeight.w800,
                                 color: Colors.white,
                               ),
@@ -658,7 +639,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                             fit: BoxFit.scaleDown,
                             child: Text(
                               '$lvl',
-                              style: GoogleFonts.nunito(
+                              style: AppFonts.nunito(
                                 fontSize: isCurrent
                                     ? (lvl >= 100 ? 14 : 18)
                                     : (lvl >= 100 ? 11 : 14),
@@ -691,9 +672,9 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
 
     final Color baseColor;
     if (levelType == LevelType.god) {
-      baseColor = const Color(0xFFB33939); // Red for God levels
+      baseColor = const Color(0xFFD32F2F); // Red for God levels
     } else if (levelType == LevelType.boss) {
-      baseColor = const Color(0xFF8E44AD); // Purple for Boss levels
+      baseColor = const Color(0xFF8E24AA); // Purple for Boss levels
     } else {
       switch (difficulty) {
         case Difficulty.tutorial:
@@ -774,7 +755,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                 children: [
                   Text(
                     _isNavigating ? 'Loading…' : 'Play Now',
-                    style: GoogleFonts.nunito(
+                    style: AppFonts.nunito(
                       fontSize: 18,
                       fontWeight: FontWeight.w900,
                       color: Colors.white,
@@ -783,7 +764,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                   ),
                   Text(
                     'Level ${progress.currentLevel} • $diffLabel',
-                    style: GoogleFonts.nunito(
+                    style: AppFonts.nunito(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: Colors.white.withValues(alpha: 0.85),

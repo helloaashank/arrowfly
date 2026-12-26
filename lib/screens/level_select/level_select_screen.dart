@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -9,6 +8,7 @@ import '../../core/constants.dart';
 import '../../data/repositories/progress_repository.dart';
 import '../../data/repositories/level_repository.dart';
 import '../../core/audio_manager.dart';
+import '../../core/fonts.dart';
 
 class LevelSelectScreen extends StatefulWidget {
   const LevelSelectScreen({super.key});
@@ -102,7 +102,7 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
                     ),
                     const SizedBox(width: 12),
                     Text('Select Level',
-                        style: GoogleFonts.nunito(
+                        style: AppFonts.nunito(
                             fontSize: 22,
                             fontWeight: FontWeight.w800,
                             color: AppColors.textPrimary)),
@@ -187,7 +187,7 @@ class _Pill extends StatelessWidget {
               width: 1.5),
         ),
         child: Text(label,
-            style: GoogleFonts.nunito(
+            style: AppFonts.nunito(
                 fontSize: 13,
                 fontWeight: FontWeight.w800,
                 color: AppColors.textPrimary)),
@@ -346,7 +346,7 @@ class _LevelCell extends StatelessWidget {
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text('$levelNumber',
-                      style: GoogleFonts.nunito(
+                      style: AppFonts.nunito(
                         fontSize: levelNumber >= 100 ? 13 : 16,
                         fontWeight: FontWeight.w800,
                         color: AppColors.textPrimary,

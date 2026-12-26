@@ -1,13 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arrow_escape/core/constants.dart';
-import 'package:arrow_escape/data/level_binary_codec.dart';
-import 'package:arrow_escape/data/level_binary_codec_v3.dart';
-import 'package:arrow_escape/data/models/arrow.dart';
-import 'package:arrow_escape/data/models/level.dart';
-import 'package:arrow_escape/data/twists/twist_assigner.dart';
-import 'package:arrow_escape/game/board_sim.dart';
+import 'package:arrowescape/core/constants.dart';
+import 'package:arrowescape/data/level_binary_codec.dart';
+import 'package:arrowescape/data/level_binary_codec_v3.dart';
+import 'package:arrowescape/data/models/arrow.dart';
+import 'package:arrowescape/data/models/level.dart';
+import 'package:arrowescape/data/twists/twist_assigner.dart';
+import 'package:arrowescape/game/board_sim.dart';
 
 String _fingerprint(LevelModel l) => [
       l.gridSize,

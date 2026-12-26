@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arrow_escape/data/level_generator/level_generator.dart';
+import 'package:arrowescape/data/level_generator/level_generator.dart';
 
 void main() {
   test('Trace Level Generation Progress', () {

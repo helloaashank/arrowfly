@@ -1,9 +1,9 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arrow_escape/data/models/level.dart';
-import 'package:arrow_escape/data/level_binary_codec.dart';
-import 'package:arrow_escape/data/level_binary_codec_v3.dart';
-import 'package:arrow_escape/core/constants.dart';
+import 'package:arrowescape/data/models/level.dart';
+import 'package:arrowescape/data/level_binary_codec.dart';
+import 'package:arrowescape/data/level_binary_codec_v3.dart';
+import 'package:arrowescape/core/constants.dart';
 import 'package:flame/game.dart';
 
 (double gridSize, double gridX, double gridY) calcLayout(LevelModel level, Vector2 screenSize) {

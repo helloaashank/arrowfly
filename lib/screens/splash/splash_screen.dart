@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../../widgets/maze_background.dart';
 import '../../core/app_colors.dart';
+import '../../core/fonts.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -82,7 +82,7 @@ class _SplashScreenState extends State<SplashScreen>
               // Tagline
               Text(
                 'Slide. Clear. Conquer.',
-                style: GoogleFonts.nunito(
+                style: AppFonts.nunito(
                   fontSize: 16,
                   color: AppColors.textSecondary,
                   letterSpacing: 2,
@@ -151,7 +151,7 @@ class _SplashScreenState extends State<SplashScreen>
                                   : progress < 0.9
                                       ? 'Generating levels…'
                                       : 'Almost ready…',
-                              style: GoogleFonts.nunito(
+                              style: AppFonts.nunito(
                                 fontSize: 12,
                                 color: AppColors.textSecondary.withValues(alpha: 0.8),
                                 fontWeight: FontWeight.w600,
@@ -188,8 +188,8 @@ class _SplashScreenState extends State<SplashScreen>
             .scale(begin: const Offset(0.8, 0.8), end: const Offset(1, 1)),
         const SizedBox(height: 16),
         Text(
-          'Arrow Out',
-          style: GoogleFonts.nunito(
+          'arrowescape',
+          style: AppFonts.nunito(
             fontSize: 42,
             fontWeight: FontWeight.w900,
             color: AppColors.textPrimary,

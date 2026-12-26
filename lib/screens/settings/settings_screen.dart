@@ -1,28 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../core/app_colors.dart';
 import '../../core/constants.dart';
 import '../../data/repositories/progress_repository.dart';
 import '../../core/audio_manager.dart';
 import '../../ads/ad_manager.dart';
-import 'package:package_info_plus/package_info_plus.dart';
+import '../../core/fonts.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
-  static const String _privacyPolicyUrl =
-      'https://gxdevs.blogspot.com/2026/07/arrow-escape-privacy-policy.html';
-  static const String _playStoreUrl =
-      'https://play.google.com/store/apps/details?id=${AppConstants.packageId}';
 
-  Future<void> _launchUrl(String url) async {
-    final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +45,7 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     const SizedBox(width: 12),
                     Text('Settings',
-                        style: GoogleFonts.nunito(
+                        style: AppFonts.nunito(
                             fontSize: 22,
                             fontWeight: FontWeight.w800,
                             color: AppColors.textPrimary)),
@@ -127,7 +115,7 @@ class SettingsScreen extends StatelessWidget {
                             dropdownColor: AppColors.surface,
                             icon: Icon(Icons.arrow_drop_down,
                                 color: AppColors.textPrimary),
-                            style: GoogleFonts.nunito(
+                            style: AppFonts.nunito(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
                               color: AppColors.textPrimary,
@@ -156,13 +144,6 @@ class SettingsScreen extends StatelessWidget {
                         ),
                       ),
                       Divider(color: AppColors.surfaceLight, height: 32),
-                      _SettingsTile(
-                        icon: Icons.privacy_tip_outlined,
-                        label: 'Privacy Policy',
-                        trailing: Icon(Icons.chevron_right_rounded,
-                            color: AppColors.textSecondary),
-                        onTap: () => _launchUrl(_privacyPolicyUrl),
-                      ),
                       // GDPR/UMP: only shown where the consent SDK requires it.
                       FutureBuilder<bool>(
                         future: context
@@ -180,29 +161,26 @@ class SettingsScreen extends StatelessWidget {
                               )
                             : const SizedBox.shrink(),
                       ),
-                      _SettingsTile(
-                        icon: Icons.star_outline_rounded,
-                        label: 'Rate the App',
-                        trailing: Icon(Icons.chevron_right_rounded,
-                            color: AppColors.textSecondary),
-                        onTap: () => _launchUrl(_playStoreUrl),
-                      ),
                       const Spacer(),
-                      FutureBuilder<PackageInfo>(
-                        future: PackageInfo.fromPlatform(),
-                        builder: (context, snapshot) {
-                          final version = snapshot.data?.version ?? '1.0.4';
-                          final buildNumber = snapshot.data?.buildNumber ?? '5';
-                          return Text(
-                            '${AppConstants.appName} v$version+$buildNumber',
-                            style: GoogleFonts.nunito(
-                                color: AppColors.textMuted, fontSize: 12),
-                          );
-                        },
+                      Text(
+                        '${AppConstants.appName} v1.3.10',
+                        style: AppFonts.nunito(
+                            color: AppColors.textMuted, fontSize: 12),
                       ),
                       Text(AppConstants.packageId,
-                          style: GoogleFonts.nunito(
+                          style: AppFonts.nunito(
                               color: AppColors.textMuted, fontSize: 11)),
+                      const SizedBox(height: 8),
+                      Text(
+                        'Based on Arrow Escape by gtxPrime',
+                        style: AppFonts.nunito(
+                            color: AppColors.textMuted, fontSize: 11),
+                      ),
+                      Text(
+                        'https://github.com/gtxPrime/arrow-escape',
+                        style: AppFonts.nunito(
+                            color: AppColors.textMuted, fontSize: 11),
+                      ),
                       const SizedBox(height: 16),
                     ],
                   ),
@@ -258,7 +236,7 @@ class _SettingsTile extends StatelessWidget {
             ),
             const SizedBox(width: 14),
             Text(label,
-                style: GoogleFonts.nunito(
+                style: AppFonts.nunito(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: AppColors.textPrimary)),

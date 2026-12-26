@@ -4,7 +4,6 @@ import 'package:flame/components.dart';
 import 'package:flame/effects.dart';
 import 'package:flame/events.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/constants.dart';
 import '../../core/app_colors.dart';
@@ -14,6 +13,7 @@ import '../game_state.dart';
 import '../twist_art.dart';
 import 'fx_component.dart';
 import 'grid_component.dart';
+import '../../core/fonts.dart';
 
 /// Renders a multi-cell arrow that winds through the grid.
 ///
@@ -1049,7 +1049,7 @@ class ArrowComponent extends PositionComponent with TapCallbacks, HasPaint {
     final textPainter = TextPainter(
       text: TextSpan(
         text: text,
-        style: GoogleFonts.nunito(
+        style: AppFonts.nunito(
           color: Colors.white,
           fontSize: fontSize,
           fontWeight: FontWeight.w900,
@@ -1219,7 +1219,18 @@ class ArrowComponent extends PositionComponent with TapCallbacks, HasPaint {
     if (arrowModel.colorGroup != null) {
       return AppColors.getGroupColor(arrowModel.colorGroup!);
     }
-    return AppColors.arrowUp;
+    // Plain arrows are coloured by direction: Up=Blue, Down=Green,
+    // Left=Red, Right=Yellow.
+    switch (arrowModel.direction) {
+      case ArrowDirection.up:
+        return AppColors.arrowUp;
+      case ArrowDirection.down:
+        return AppColors.arrowDown;
+      case ArrowDirection.left:
+        return AppColors.arrowLeft;
+      case ArrowDirection.right:
+        return AppColors.arrowRight;
+    }
   }
 
   // ═══════════════════════════════════════════════════════════════════════════

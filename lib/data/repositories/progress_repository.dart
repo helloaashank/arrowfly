@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:async';
 import 'dart:convert';
 
 import '../models/level.dart';
@@ -129,6 +130,51 @@ class ProgressRepository extends ChangeNotifier {
   }
 
 
+
+  // ── Safe storage (web localStorage can throw in Incognito) ──────────────────
+  // All writes go through these wrappers: failures are swallowed so gameplay
+  // continues with in-memory state for the session.
+
+  Future<bool> _safeSetInt(String key, int value) async {
+    try {
+      await _prefs?.setInt(key, value);
+      return true;
+    } catch (e) {
+      debugPrint('Storage write failed ($key): $e');
+      return false;
+    }
+  }
+
+  Future<bool> _safeSetBool(String key, bool value) async {
+    try {
+      await _prefs?.setBool(key, value);
+      return true;
+    } catch (e) {
+      debugPrint('Storage write failed ($key): $e');
+      return false;
+    }
+  }
+
+  Future<bool> _safeSetString(String key, String value) async {
+    try {
+      await _prefs?.setString(key, value);
+      return true;
+    } catch (e) {
+      debugPrint('Storage write failed ($key): $e');
+      return false;
+    }
+  }
+
+  Future<bool> _safeSetStringList(String key, List<String> value) async {
+    try {
+      await _prefs?.setStringList(key, value);
+      return true;
+    } catch (e) {
+      debugPrint('Storage write failed ($key): $e');
+      return false;
+    }
+  }
+
   // ── Load / Save ──────────────────────────────────────────────────────────────
 
   void _load() {
@@ -188,18 +234,18 @@ class ProgressRepository extends ChangeNotifier {
       if (!hasMigrated501) {
         if (_highestUnlockedLevel > 501) {
           _highestUnlockedLevel = 501;
-          _prefs!.setInt('highestUnlockedLevel', 501);
+          unawaited(_safeSetInt('highestUnlockedLevel', 501));
         } else if (_highestUnlockedLevel == 500 && _levelResults.containsKey(500)) {
           _highestUnlockedLevel = 501;
-          _prefs!.setInt('highestUnlockedLevel', 501);
+          unawaited(_safeSetInt('highestUnlockedLevel', 501));
         }
 
         if (_currentLevel > 501) {
           _currentLevel = 501;
-          _prefs!.setInt('currentLevel', 501);
+          unawaited(_safeSetInt('currentLevel', 501));
         } else if (_currentLevel == 500 && _levelResults.containsKey(500)) {
           _currentLevel = 501;
-          _prefs!.setInt('currentLevel', 501);
+          unawaited(_safeSetInt('currentLevel', 501));
         }
 
         // Clear any cached completion results for 501+ so they experience the new mechanics
@@ -211,10 +257,10 @@ class ProgressRepository extends ChangeNotifier {
               filteredResults[entry.key.toString()] = entry.value.toJson();
             }
           }
-          _prefs!.setString('levelResults', jsonEncode(filteredResults));
+          unawaited(_safeSetString('levelResults', jsonEncode(filteredResults)));
         }
 
-        _prefs!.setBool('migratedToLevel501_v3', true);
+        unawaited(_safeSetBool('migratedToLevel501_v3', true));
       }
 
       // Check streak
@@ -243,11 +289,15 @@ class ProgressRepository extends ChangeNotifier {
 
     // Save level results
     if (_prefs != null) {
-      final Map<String, dynamic> resultsMap = {};
-      for (final entry in _levelResults.entries) {
-        resultsMap[entry.key.toString()] = entry.value.toJson();
+      try {
+        final Map<String, dynamic> resultsMap = {};
+        for (final entry in _levelResults.entries) {
+          resultsMap[entry.key.toString()] = entry.value.toJson();
+        }
+        await _safeSetString('levelResults', jsonEncode(resultsMap));
+      } catch (e) {
+        debugPrint('Error saving level results: $e');
       }
-      await _prefs?.setString('levelResults', jsonEncode(resultsMap));
     }
   }
 
@@ -293,7 +343,7 @@ class ProgressRepository extends ChangeNotifier {
       final last = DateTime.tryParse(_dailyDoneDate!);
       if (last != null && today.difference(last).inDays > 1) {
         _dailyStreak = 0;
-        _prefs?.setInt('dailyStreak', 0);
+        unawaited(_safeSetInt('dailyStreak', 0));
       }
     }
   }
@@ -376,8 +426,8 @@ class ProgressRepository extends ChangeNotifier {
     if (_perfectStreak > _bestPerfectStreak) {
       _bestPerfectStreak = _perfectStreak;
     }
-    _prefs?.setInt('perfectStreak', _perfectStreak);
-    _prefs?.setInt('bestPerfectStreak', _bestPerfectStreak);
+    unawaited(_safeSetInt('perfectStreak', _perfectStreak));
+    unawaited(_safeSetInt('bestPerfectStreak', _bestPerfectStreak));
   }
 
   /// Called when the player runs out of hearts.
@@ -398,8 +448,8 @@ class ProgressRepository extends ChangeNotifier {
     _dailyDoneDate = today;
     final bonus = AppConstants.dailyPuzzleCoins + 20 * (_dailyStreak - 1).clamp(0, 10);
     _coins += bonus;
-    await _prefs?.setString('dailyDoneDate', today);
-    await _prefs?.setInt('dailyStreak', _dailyStreak);
+    await _safeSetString('dailyDoneDate', today);
+    await _safeSetInt('dailyStreak', _dailyStreak);
     await _save();
     notifyListeners();
     return bonus;
@@ -416,7 +466,7 @@ class ProgressRepository extends ChangeNotifier {
 
   Future<void> markTwistSeen(String name) async {
     if (!_seenTwists.add(name)) return;
-    await _prefs?.setStringList('seenTwists', _seenTwists.toList());
+    await _safeSetStringList('seenTwists', _seenTwists.toList());
   }
 
   Future<void> setCurrentLevel(int level) async {
@@ -436,44 +486,44 @@ class ProgressRepository extends ChangeNotifier {
   Future<void> setSoundEnabled(bool value) async {
     _soundEnabled = value;
     AudioManager.instance.setSoundEnabled(value);
-    await _prefs?.setBool('soundEnabled', value);
+    await _safeSetBool('soundEnabled', value);
     notifyListeners();
   }
 
   Future<void> setMusicEnabled(bool value) async {
     _musicEnabled = value;
     AudioManager.instance.setMusicEnabled(value);
-    await _prefs?.setBool('musicEnabled', value);
+    await _safeSetBool('musicEnabled', value);
     notifyListeners();
   }
 
   Future<void> setEffectsEnabled(bool value) async {
     _effectsEnabled = value;
-    await _prefs?.setBool('effectsEnabled', value);
+    await _safeSetBool('effectsEnabled', value);
     notifyListeners();
   }
 
   Future<void> setVibrationEnabled(bool value) async {
     _vibrationEnabled = value;
-    await _prefs?.setBool('vibrationEnabled', value);
+    await _safeSetBool('vibrationEnabled', value);
     notifyListeners();
   }
 
   Future<void> setThemeMode(ThemeMode value) async {
     _themeMode = value;
-    await _prefs?.setString('themeMode', value.name);
+    await _safeSetString('themeMode', value.name);
     notifyListeners();
   }
 
   Future<void> setHasSeen40x40Warning(bool value) async {
     _hasSeen40x40Warning = value;
-    await _prefs?.setBool('hasSeen40x40Warning', value);
+    await _safeSetBool('hasSeen40x40Warning', value);
     notifyListeners();
   }
 
   Future<void> setHasSeenZoomHint(bool value) async {
     _hasSeenZoomHint = value;
-    await _prefs?.setBool('hasSeenZoomHint', value);
+    await _safeSetBool('hasSeenZoomHint', value);
     notifyListeners();
   }
 

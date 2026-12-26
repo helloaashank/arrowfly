@@ -6,7 +6,6 @@ import 'package:flame/game.dart' hide Matrix4;
 import 'package:provider/provider.dart';
 import '../../widgets/unified_banner_ad.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:confetti/confetti.dart';
 
 import '../../core/app_colors.dart';
@@ -16,6 +15,7 @@ import '../../data/models/level.dart';
 import '../../data/repositories/progress_repository.dart';
 import '../../data/repositories/level_repository.dart';
 import '../../ads/ad_manager.dart';
+import '../../poki/poki_sdk.dart';
 import '../../game/arrow_puzzle_game.dart';
 import '../../game/game_state.dart';
 import '../../widgets/lives_bar.dart';
@@ -25,6 +25,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../core/audio_manager.dart';
 import '../../game/twist_art.dart';
 import '../../widgets/combo_fx.dart';
+import '../../core/fonts.dart';
 
 class GameScreen extends StatefulWidget {
   const GameScreen({super.key});
@@ -177,6 +178,8 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         AppConstants.levelTypeFor(_level.levelNumber).isSpecial && !_isZen
             ? MusicTrack.boss
             : MusicTrack.game);
+    // Poki: active gameplay begins once the level is playable.
+    PokiSdk.gameplayStart();
   }
 
   void _onGameStateChanged() {
@@ -200,6 +203,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     if (!mounted || _showingComplete) return;
     _levelTimer?.cancel();
     _hintTimer?.cancel();
+    PokiSdk.gameplayStop();
     setState(() => _showingComplete = true);
     final grid = _game.gridComponent;
     grid?.fx.celebrate(grid.gridPixelSize, grid.cellSize);
@@ -269,6 +273,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
   void _onGameOver() {
     if (!mounted || _showingGameOver) return;
+    PokiSdk.gameplayStop();
     setState(() => _showingGameOver = true);
     _hintTimer?.cancel();
     if (_isCampaign) context.read<ProgressRepository>().breakPerfectStreak();
@@ -283,6 +288,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   void _onDeadlock() {
     if (!mounted || _showingDeadlock || _showingGameOver || _showingComplete)
       return;
+    PokiSdk.gameplayStop();
     _levelTimer?.cancel();
     setState(() {
       _showingDeadlock = true;
@@ -383,7 +389,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       ..clearSnackBars()
       ..showSnackBar(SnackBar(
         content: Text(text,
-            style: GoogleFonts.nunito(
+            style: AppFonts.nunito(
                 fontWeight: FontWeight.w800, color: Colors.white)),
         backgroundColor: color ?? AppColors.primary,
         behavior: SnackBarBehavior.floating,
@@ -736,6 +742,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
   @override
   void dispose() {
+    PokiSdk.gameplayStop();
     _transformationController.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _levelTimer?.cancel();
@@ -752,8 +759,16 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.inactive) {
       _isAppBackgrounded = true;
+      PokiSdk.gameplayStop();
     } else if (state == AppLifecycleState.resumed) {
       _isAppBackgrounded = false;
+      // Back in the foreground mid-level: gameplay resumes.
+      if (_isLevelReady &&
+          !_showingComplete &&
+          !_showingGameOver &&
+          !_showingDeadlock) {
+        PokiSdk.gameplayStart();
+      }
       // The level may still be loading (no _level yet).
       if (!_isLevelReady || _isLoadingLevel) return;
       // Returning from a full-screen ad is not "returning from background".
@@ -1067,7 +1082,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               icon: const Icon(LucideIcons.menu, color: Colors.white),
               label: Text(
                 'Deadlock Options',
-                style: GoogleFonts.nunito(
+                style: AppFonts.nunito(
                   fontWeight: FontWeight.w800,
                   color: Colors.white,
                 ),
@@ -1146,7 +1161,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 Expanded(
                   child: Text(
                     'Pinch to zoom in or out to see small arrows easily!',
-                    style: GoogleFonts.nunito(
+                    style: AppFonts.nunito(
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
@@ -1229,7 +1244,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 Text(
                   'Massive Grid Alert!',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.nunito(
+                  style: AppFonts.nunito(
                     fontSize: 22,
                     fontWeight: FontWeight.w900,
                     color: AppColors.textPrimary,
@@ -1239,7 +1254,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 Text(
                   'You are about to play a massive 40×40 level! On grids of this size, deadlocks (where all remaining arrows are blocked) are very common.\n\nBe extremely careful about your tap order. If you get stuck, look out for the Deadlock dialog to restart!',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.nunito(
+                  style: AppFonts.nunito(
                     fontSize: 14,
                     color: AppColors.textSecondary,
                     height: 1.4,
@@ -1268,7 +1283,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                     child: Center(
                       child: Text(
                         'Got It!',
-                        style: GoogleFonts.nunito(
+                        style: AppFonts.nunito(
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
                           color: Colors.white,
@@ -1334,7 +1349,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                   ),
                   child: Text(
                     'TUTORIAL STEP $stepText',
-                    style: GoogleFonts.nunito(
+                    style: AppFonts.nunito(
                       fontSize: 11,
                       fontWeight: FontWeight.w900,
                       color: iconColor,
@@ -1362,7 +1377,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 Text(
                   title,
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.nunito(
+                  style: AppFonts.nunito(
                     fontSize: 22,
                     fontWeight: FontWeight.w900,
                     color: AppColors.textPrimary,
@@ -1372,7 +1387,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 Text(
                   description,
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.nunito(
+                  style: AppFonts.nunito(
                     fontSize: 14,
                     color: AppColors.textSecondary,
                     height: 1.4,
@@ -1403,7 +1418,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                     child: Center(
                       child: Text(
                         'Start Tutorial',
-                        style: GoogleFonts.nunito(
+                        style: AppFonts.nunito(
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
                           color: Colors.white,
@@ -2001,7 +2016,7 @@ class _TimerDisplay extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 _formatTime(timeRemaining),
-                style: GoogleFonts.nunito(
+                style: AppFonts.nunito(
                   fontSize: 14,
                   fontWeight: FontWeight.w900,
                   color: color,
@@ -2128,7 +2143,7 @@ class _TopBar extends StatelessWidget {
                           const SizedBox(width: 4),
                           Text(
                             levelType.label.toUpperCase(),
-                            style: GoogleFonts.nunito(
+                            style: AppFonts.nunito(
                               fontSize: 9,
                               fontWeight: FontWeight.w900,
                               color: levelType == LevelType.god
@@ -2152,7 +2167,7 @@ class _TopBar extends StatelessWidget {
                     ),
                     child: Text(
                       mode == 'daily' ? 'DAILY PUZZLE' : 'ZEN · NO HEARTS',
-                      style: GoogleFonts.nunito(
+                      style: AppFonts.nunito(
                         fontSize: 9,
                         fontWeight: FontWeight.w900,
                         color: AppColors.primary,
@@ -2166,7 +2181,7 @@ class _TopBar extends StatelessWidget {
                     perfectStreak >= 2
                         ? 'Level ${level.levelNumber}  🔥$perfectStreak'
                         : 'Level ${level.levelNumber}',
-                    style: GoogleFonts.nunito(
+                    style: AppFonts.nunito(
                       fontSize: 18,
                       fontWeight: FontWeight.w900,
                       color: AppColors.textPrimary,
@@ -2247,7 +2262,7 @@ Widget _menuTextButton(
         onTap();
       },
       child: Text(label,
-          style: GoogleFonts.nunito(color: AppColors.textSecondary)),
+          style: AppFonts.nunito(color: AppColors.textSecondary)),
     );
 
 // ── Level Complete Dialog ─────────────────────────────────────────────────────
@@ -2302,7 +2317,7 @@ class _LevelCompleteDialog extends StatelessWidget {
                       ? 'Nicely Done!'
                       : 'Level Complete!',
               textAlign: TextAlign.center,
-              style: GoogleFonts.nunito(
+              style: AppFonts.nunito(
                   fontSize: 26,
                   fontWeight: FontWeight.w900,
                   color: AppColors.textPrimary)),
@@ -2358,7 +2373,7 @@ class _LevelCompleteDialog extends StatelessWidget {
                       curve: const Interval(0.55, 1, curve: Curves.easeOut),
                       builder: (_, t, __) => Text(
                           '+${((coins + comboCoins) * t).round()}',
-                          style: GoogleFonts.nunito(
+                          style: AppFonts.nunito(
                               fontSize: 22,
                               fontWeight: FontWeight.w800,
                               color: AppColors.accentGold)),
@@ -2367,7 +2382,7 @@ class _LevelCompleteDialog extends StatelessWidget {
                 ),
                 if (comboCoins > 0)
                   Text('includes +$comboCoins combo bonus',
-                      style: GoogleFonts.nunito(
+                      style: AppFonts.nunito(
                           fontSize: 12, color: AppColors.textSecondary)),
               ],
             ),
@@ -2384,7 +2399,7 @@ class _LevelCompleteDialog extends StatelessWidget {
                   dailyStreak >= 2
                       ? '$dailyStreak-day daily streak'
                       : 'No-mistake streak: $perfectStreak',
-                  style: GoogleFonts.nunito(
+                  style: AppFonts.nunito(
                       fontSize: 14,
                       fontWeight: FontWeight.w800,
                       color: AppColors.textPrimary),
@@ -2417,7 +2432,7 @@ class _LevelCompleteDialog extends StatelessWidget {
                   const SizedBox(height: 10),
                   Text('You Finished Every Level!',
                       textAlign: TextAlign.center,
-                      style: GoogleFonts.nunito(
+                      style: AppFonts.nunito(
                           fontSize: 16,
                           fontWeight: FontWeight.w900,
                           color: AppColors.accentGold)),
@@ -2425,7 +2440,7 @@ class _LevelCompleteDialog extends StatelessWidget {
                   Text(
                     'All ${LevelRepository.totalLevels} levels cleared. Try the Daily Puzzle and Zen mode while new levels are on the way!',
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.nunito(
+                    style: AppFonts.nunito(
                         fontSize: 13,
                         color: AppColors.textSecondary,
                         height: 1.3),
@@ -2501,7 +2516,7 @@ class _GameOverDialog extends StatelessWidget {
           ).animate().shake(duration: 500.ms),
           const SizedBox(height: 12),
           Text(isTimeout ? 'Out of Time!' : 'Out of Lives!',
-              style: GoogleFonts.nunito(
+              style: AppFonts.nunito(
                   fontSize: 26,
                   fontWeight: FontWeight.w900,
                   color: AppColors.textPrimary)),
@@ -2511,7 +2526,7 @@ class _GameOverDialog extends StatelessWidget {
                 ? 'Continue with $reward ($revivesLeft ${revivesLeft == 1 ? 'continue' : 'continues'} left).'
                 : 'No continues left for this attempt.',
             textAlign: TextAlign.center,
-            style: GoogleFonts.nunito(
+            style: AppFonts.nunito(
                 fontSize: 13, color: AppColors.textSecondary),
           ),
           const SizedBox(height: 22),
@@ -2587,7 +2602,7 @@ class _DeadlockDialog extends StatelessWidget {
           const SizedBox(height: 12),
           Text('Deadlock Reached!',
               textAlign: TextAlign.center,
-              style: GoogleFonts.nunito(
+              style: AppFonts.nunito(
                   fontSize: 24,
                   fontWeight: FontWeight.w900,
                   color: AppColors.textPrimary)),
@@ -2597,7 +2612,7 @@ class _DeadlockDialog extends StatelessWidget {
                 ? 'No arrow can escape any more. Undo your last move and try a different order, or restart.'
                 : 'All remaining arrows are blocked. Trace the paths and see which arrows must escape first!',
             textAlign: TextAlign.center,
-            style: GoogleFonts.nunito(
+            style: AppFonts.nunito(
                 fontSize: 14, color: AppColors.textSecondary, height: 1.4),
           ),
           const SizedBox(height: 24),
@@ -2763,7 +2778,7 @@ class _PowerButton extends StatelessWidget {
               Icon(icon, size: 18, color: AppColors.textPrimary),
               const SizedBox(width: 5),
               Text(label,
-                  style: GoogleFonts.nunito(
+                  style: AppFonts.nunito(
                       fontSize: 13,
                       fontWeight: FontWeight.w800,
                       color: AppColors.textPrimary)),
@@ -2774,7 +2789,7 @@ class _PowerButton extends StatelessWidget {
                     size: 13, color: Color(0xFFE2B93C)),
                 const SizedBox(width: 2),
                 Text('$cost',
-                    style: GoogleFonts.nunito(
+                    style: AppFonts.nunito(
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
                         color: AppColors.accentGold)),
@@ -2867,7 +2882,7 @@ class _TwistIntroDialogState extends State<_TwistIntroDialog>
                 border: Border.all(color: accent.withValues(alpha: 0.3)),
               ),
               child: Text('NEW TWIST',
-                  style: GoogleFonts.nunito(
+                  style: AppFonts.nunito(
                       fontSize: 11,
                       fontWeight: FontWeight.w900,
                       color: accent,
@@ -2881,7 +2896,7 @@ class _TwistIntroDialogState extends State<_TwistIntroDialog>
           ),
           const SizedBox(height: 10),
           Text(t.title,
-              style: GoogleFonts.nunito(
+              style: AppFonts.nunito(
                   fontSize: 22,
                   fontWeight: FontWeight.w900,
                   color: AppColors.textPrimary)),
@@ -2907,7 +2922,7 @@ class _TwistIntroDialogState extends State<_TwistIntroDialog>
                         ),
                       ),
                       Text(label,
-                          style: GoogleFonts.nunito(
+                          style: AppFonts.nunito(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: AppColors.textSecondary)),
@@ -2932,7 +2947,7 @@ class _TwistIntroDialogState extends State<_TwistIntroDialog>
           const SizedBox(height: 14),
           Text(t.description,
               textAlign: TextAlign.center,
-              style: GoogleFonts.nunito(
+              style: AppFonts.nunito(
                   fontSize: 14, color: AppColors.textSecondary, height: 1.4)),
           const SizedBox(height: 20),
           _DialogButton(
@@ -2986,7 +3001,7 @@ class _DialogButton extends StatelessWidget {
               Icon(icon, color: iconColor, size: 20),
               const SizedBox(width: 8),
               Text(label,
-                  style: GoogleFonts.nunito(
+                  style: AppFonts.nunito(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
                       color: textColor)),
@@ -3025,7 +3040,7 @@ class _GameSettingsDialog extends StatelessWidget {
           children: [
             Text(
               'Settings',
-              style: GoogleFonts.nunito(
+              style: AppFonts.nunito(
                 fontSize: 22,
                 fontWeight: FontWeight.w900,
                 color: AppColors.textPrimary,
@@ -3078,7 +3093,7 @@ class _GameSettingsDialog extends StatelessWidget {
               },
               child: Text(
                 'Resume Game',
-                style: GoogleFonts.nunito(
+                style: AppFonts.nunito(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
                   color: AppColors.primary,
@@ -3115,7 +3130,7 @@ class _DialogSettingsTile extends StatelessWidget {
           const SizedBox(width: 12),
           Text(
             label,
-            style: GoogleFonts.nunito(
+            style: AppFonts.nunito(
               fontSize: 16,
               fontWeight: FontWeight.w600,
               color: AppColors.textPrimary,
@@ -3250,7 +3265,7 @@ class _TypewriterMessagesState extends State<_TypewriterMessages> {
       children: [
         Text(
           display,
-          style: GoogleFonts.nunito(
+          style: AppFonts.nunito(
             fontSize: widget.fontSize,
             fontWeight: FontWeight.w700,
             color: widget.color,
@@ -3447,7 +3462,7 @@ class _LevelLoadingScreenState extends State<_LevelLoadingScreen>
               const SizedBox(height: 28),
               Text(
                 'Level ${widget.levelNumber}',
-                style: GoogleFonts.nunito(
+                style: AppFonts.nunito(
                   fontSize: 28,
                   fontWeight: FontWeight.w900,
                   color: AppColors.textPrimary,
@@ -3544,7 +3559,7 @@ class _BossLoadingScreenState extends State<_BossLoadingScreen>
                     const SizedBox(width: 8),
                     Text(
                       'Boss',
-                      style: GoogleFonts.nunito(
+                      style: AppFonts.nunito(
                         fontSize: 13,
                         fontWeight: FontWeight.w900,
                         color: _bossGlow,
@@ -3563,7 +3578,7 @@ class _BossLoadingScreenState extends State<_BossLoadingScreen>
                 animation: _flame,
                 builder: (_, __) => Text(
                   'Level ${widget.levelNumber}',
-                  style: GoogleFonts.nunito(
+                  style: AppFonts.nunito(
                     fontSize: 32,
                     fontWeight: FontWeight.w900,
                     color: Color.lerp(_bossRed, _bossGlow, _flame.value),
@@ -3690,7 +3705,7 @@ class _GodLoadingScreenState extends State<_GodLoadingScreen>
                     const SizedBox(width: 8),
                     Text(
                       'God Mode',
-                      style: GoogleFonts.nunito(
+                      style: AppFonts.nunito(
                         fontSize: 13,
                         fontWeight: FontWeight.w900,
                         color: _godGold,
@@ -3709,7 +3724,7 @@ class _GodLoadingScreenState extends State<_GodLoadingScreen>
                 animation: _glow,
                 builder: (_, __) => Text(
                   'Level ${widget.levelNumber}',
-                  style: GoogleFonts.nunito(
+                  style: AppFonts.nunito(
                     fontSize: 32,
                     fontWeight: FontWeight.w900,
                     color: Color.lerp(_godPurple, _godGlow, _glow.value),

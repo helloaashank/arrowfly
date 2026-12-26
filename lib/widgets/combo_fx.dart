@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../core/app_colors.dart';
+import '../core/fonts.dart';
 
 /// Praise for reaching [combo], or null between milestones.
 String? comboPraise(int combo) => switch (combo) {
@@ -42,7 +42,7 @@ class ComboMeter extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = comboColor(combo);
     final grow = (combo / 16).clamp(0.0, 1.0);
-    TextStyle style(double size) => GoogleFonts.nunito(
+    TextStyle style(double size) => AppFonts.nunito(
           fontSize: size,
           fontWeight: FontWeight.w900,
           color: Colors.white,

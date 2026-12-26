@@ -1,14 +1,11 @@
-import 'package:flutter/foundation.dart' show kDebugMode;
-
-import 'ad_secrets.dart';
 
 // Core game constants
 class AppConstants {
   AppConstants._();
 
   // App identity
-  static const String appName = 'Arrow Escape';
-  static const String packageId = 'com.arrowx.escape';
+  static const String appName = 'arrowescape';
+  static const String packageId = 'com.arrowescape.game';
 
   // Grid sizes: 10×10 minimum at level 1, up to 35×35 target (hard cap 40).
   // • Normal: 10×10 at level 4 → 35×35 around level 300+
@@ -25,35 +22,25 @@ class AppConstants {
   static const int bossLevelEvery = 3; // Every 3rd level is BOSS
   static const int godLevelEvery = 5; // Every 5th level is GOD (overrides boss)
 
-  // Ads
-  static const String admobAppIdAndroid = AdSecrets.admobAppIdAndroid;
-  // Debug builds use Google's public test units, so testing can never put
-  // invalid clicks or views on the real account. Release builds use ours.
-  static const String admobBannerUnitId = kDebugMode
-      ? 'ca-app-pub-3940256099942544/9214589741'
-      : AdSecrets.admobBannerUnitId;
-  static const String admobInterstitialUnitId = kDebugMode
-      ? 'ca-app-pub-3940256099942544/1033173712'
-      : AdSecrets.admobInterstitialUnitId;
-  static const String admobRewardedUnitId = kDebugMode
-      ? 'ca-app-pub-3940256099942544/5224354917'
-      : AdSecrets.admobRewardedUnitId;
+  // Ads — Poki build: no mobile ad SDKs (Poki rejects them).
+  // Monetisation is exclusively via the Poki HTML5 SDK
+  // (commercialBreak / rewardedBreak). Kept as empty placeholders so any
+  // legacy references still compile.
+  static const String admobAppIdAndroid = '';
+  static const String admobBannerUnitId = '';
+  static const String admobInterstitialUnitId = '';
+  static const String admobRewardedUnitId = '';
+  static const String unityGameId = '';
+  static const String unityBannerAdId = '';
+  static const String unityInterstitialAdId = '';
+  static const String unityRewardedAdId = '';
+  static const bool unityTestMode = false;
 
-  static const String unityGameId = 'YOUR_UNITY_GAME_ID';
-  static const String unityBannerAdId = 'Banner_Android';
-  static const String unityInterstitialAdId = 'Interstitial_Android';
-  static const String unityRewardedAdId = 'Rewarded_Android';
-  static const bool unityTestMode = true;
-
-  // static const String applovinSdkKey = 'YOUR_APPLOVIN_SDK_KEY';
-  // static const String applovinBannerAdId = 'YOUR_APPLOVIN_BANNER_AD_UNIT_ID';
-  // static const String applovinInterstitialAdId = 'YOUR_APPLOVIN_INTERSTITIAL_AD_UNIT_ID';
-  // static const String applovinRewardedAdId = 'YOUR_APPLOVIN_REWARDED_AD_UNIT_ID';
-
-  // Ad Network Feature Toggles
-  static const bool enableAdMob = true;
+  // Ad Network Feature Toggles (Poki)
+  static const bool enableAdMob = false;
   static const bool enableUnityAds = false;
   static const bool enableAppLovin = false;
+  static const bool enablePokiAds = true;
 
   // Interstitial pacing — shown only when tapping "Next Level".
   static const int interstitialEveryNLevels = 3; // min levels between

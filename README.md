@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/images/logo.png" alt="Arrow Escape logo" width="120" height="120" />
+<img src="assets/images/logo.png" alt="arrowescape logo" width="120" height="120" />
 
-# Arrow Escape
+# arrowescape
 
 **Tap an arrow, send it off the board, find the right order. A 2,000-level puzzle game built with Flutter and Flame.**
 
@@ -16,7 +16,7 @@
 
 <a href="https://play.google.com/store/apps/details?id=com.arrowx.escape"><b>Get it on Google Play</b></a> · <a href="https://github.com/gtxPrime/arrow-escape/releases/latest"><b>GitHub releases</b></a>
 
-<img src="store_listing/feature_graphic.png" alt="Arrow Escape banner" width="100%" />
+<img src="store_listing/feature_graphic.png" alt="arrowescape banner" width="100%" />
 
 </div>
 

@@ -2,9 +2,9 @@ import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../data/models/arrow.dart';
+import '../core/fonts.dart';
 
 /// Drawing for the level-1001+ twist arrows.
 ///
@@ -200,7 +200,7 @@ class TwistArt {
         final tp = TextPainter(
           text: TextSpan(
             text: '${value ?? ''}',
-            style: GoogleFonts.nunito(
+            style: AppFonts.nunito(
               color: accent,
               fontSize: rr * ((value ?? 0) >= 10 ? 0.95 : 1.15),
               fontWeight: FontWeight.w900,

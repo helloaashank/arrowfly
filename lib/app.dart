@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import 'core/app_colors.dart';
@@ -11,6 +10,7 @@ import 'screens/main_menu/main_menu_screen.dart';
 import 'screens/level_select/level_select_screen.dart';
 import 'screens/game/game_screen.dart';
 import 'screens/settings/settings_screen.dart';
+import 'core/fonts.dart';
 
 /// Plays the menu loop whenever a page other than the game is on top. The game
 /// screen picks its own loop once it knows the level type.
@@ -56,7 +56,7 @@ class ArrowPuzzleApp extends StatelessWidget {
     ));
 
     return MaterialApp(
-      title: 'Arrow Escape',
+      title: 'arrowescape',
       debugShowCheckedModeBanner: false,
       themeMode: themeMode,
       theme: ThemeData(
@@ -65,7 +65,7 @@ class ArrowPuzzleApp extends StatelessWidget {
           seedColor: AppColors.primary,
           brightness: Brightness.light,
         ),
-        textTheme: GoogleFonts.nunitoTextTheme(
+        textTheme: AppFonts.nunitoTextTheme(
           ThemeData.light().textTheme,
         ),
         scaffoldBackgroundColor: AppColors.background,
@@ -76,7 +76,7 @@ class ArrowPuzzleApp extends StatelessWidget {
           seedColor: AppColors.primary,
           brightness: Brightness.dark,
         ),
-        textTheme: GoogleFonts.nunitoTextTheme(
+        textTheme: AppFonts.nunitoTextTheme(
           ThemeData.dark().textTheme,
         ),
         scaffoldBackgroundColor: AppColors.background,

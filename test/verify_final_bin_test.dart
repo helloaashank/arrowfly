@@ -2,11 +2,11 @@
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arrow_escape/data/level_binary_codec.dart';
-import 'package:arrow_escape/data/models/level.dart';
-import 'package:arrow_escape/data/models/arrow.dart';
-import 'package:arrow_escape/data/level_generator/solver.dart';
-import 'package:arrow_escape/core/constants.dart';
+import 'package:arrowescape/data/level_binary_codec.dart';
+import 'package:arrowescape/data/models/level.dart';
+import 'package:arrowescape/data/models/arrow.dart';
+import 'package:arrowescape/data/level_generator/solver.dart';
+import 'package:arrowescape/core/constants.dart';
 
 void main() {
   test('Verify all 500 levels decoded from levels.bin', () {

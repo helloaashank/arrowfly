@@ -59,8 +59,12 @@ class LevelRepository {
       // Wipe old cache entries so updated pregenerated levels take effect.
       _cache.clear();
       if (_prefs != null) {
-        for (int i = 1; i <= 500; i++) {
-          _prefs!.remove('cached_level_$i');
+        try {
+          for (int i = 1; i <= 500; i++) {
+            _prefs!.remove('cached_level_$i');
+          }
+        } catch (e) {
+          debugPrint('Error clearing cached levels: $e');
         }
       }
 
@@ -136,9 +140,9 @@ class LevelRepository {
 
   LevelModel? _readDisk(int levelNumber) {
     if (_prefs == null) return null;
-    final jsonStr = _prefs!.getString('cached_level_$levelNumber');
-    if (jsonStr == null) return null;
     try {
+      final jsonStr = _prefs!.getString('cached_level_$levelNumber');
+      if (jsonStr == null) return null;
       return LevelModel.fromJson(jsonDecode(jsonStr));
     } catch (e) {
       debugPrint('Error decoding disk-cached level $levelNumber: $e');
@@ -246,8 +250,12 @@ class LevelRepository {
       final idx = levelNumber - 501;
       return idx >= 0 && idx < _binaryDecoderV3!.levelCount;
     }
-    if (_prefs != null && _prefs!.containsKey('cached_level_$levelNumber')) {
-      return true;
+    if (_prefs != null) {
+      try {
+        if (_prefs!.containsKey('cached_level_$levelNumber')) return true;
+      } catch (_) {
+        // Storage unavailable (e.g. Incognito) — treat as not cached.
+      }
     }
     return false;
   }

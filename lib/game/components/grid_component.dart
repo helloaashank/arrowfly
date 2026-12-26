@@ -150,7 +150,7 @@ class GridComponent extends PositionComponent {
     final inR = baseDot;
 
     final inPaint = Paint()
-      ..color = AppColors.isDark ? const Color(0x3CFFFFFF) : const Color(0xFFC8BFB0)
+      ..color = AppColors.isDark ? const Color(0x3CFFFFFF) : const Color(0xFFBBDEFB)
       ..style = PaintingStyle.fill;
 
     for (int r = 0; r < gridSize; r++) {

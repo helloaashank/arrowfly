@@ -1,45 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 
 import 'app.dart';
 import 'data/repositories/progress_repository.dart';
 import 'data/repositories/level_repository.dart';
 import 'ads/ad_manager.dart';
 import 'core/audio_manager.dart';
+import 'poki/poki_sdk.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // 0. Initialize Firebase & Crashlytics safely
+  // 0. Local error logging only — no Firebase/Crashlytics on Poki
+  //    (external network requests are blocked and rejected).
+  FlutterError.onError = (FlutterErrorDetails details) {
+    FlutterError.presentError(details);
+    debugPrint('Flutter framework error: ${details.exception}');
+  };
+  PlatformDispatcher.instance.onError = (error, stack) {
+    debugPrint('Async platform error: $error');
+    return true;
+  };
+
+  // 0b. Poki SDK — must finish init before gameplay starts.
   try {
-    await Firebase.initializeApp();
-    FlutterError.onError = (FlutterErrorDetails details) {
-      FlutterError.presentError(details);
-      FirebaseCrashlytics.instance.recordFlutterFatalError(details);
-    };
-    PlatformDispatcher.instance.onError = (error, stack) {
-      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-      return true;
-    };
+    await PokiSdk.init();
   } catch (e) {
-    debugPrint('Firebase/Crashlytics init error: $e');
-
-    // Fallback handlers if Firebase is not yet configured or fails
-    FlutterError.onError = (FlutterErrorDetails details) {
-      FlutterError.presentError(details);
-      debugPrint('Flutter framework error: ${details.exception}');
-    };
-
-    PlatformDispatcher.instance.onError = (error, stack) {
-      debugPrint('Async platform error: $error');
-      return true;
-    };
+    debugPrint('Poki init error (continuing): $e');
   }
 
   // 1. Initialize AudioManager safely
@@ -49,7 +39,7 @@ void main() async {
     debugPrint('AudioManager init error: $e');
   }
 
-  // 2. Lock to portrait safely
+  // 2. Lock to portrait safely (web: no-op, guarded).
   try {
     await SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
@@ -72,12 +62,16 @@ void main() async {
     debugPrint('System UI init error: $e');
   }
 
-  // 5. Init SharedPreferences & Repositories safely
+  // 4. Init SharedPreferences & Repositories safely.
+  //    On web this uses localStorage; in Incognito/blocked-storage contexts
+  //    getInstance() can throw — fall back to in-memory defaults (null prefs)
+  //    so the game still runs for the session.
   SharedPreferences? prefs;
   try {
     prefs = await SharedPreferences.getInstance();
   } catch (e) {
-    debugPrint('SharedPreferences init error: $e');
+    debugPrint('SharedPreferences init error (in-memory fallback): $e');
+    prefs = null;
   }
 
   final progressRepo = ProgressRepository(prefs);
@@ -89,8 +83,7 @@ void main() async {
     debugPrint('LevelRepository init error: $e');
   }
 
-  // 6. AdManager — consent + SDK init run after the first frame (the UMP
-  //    consent form needs a visible activity).
+  // 5. AdManager is backed by the Poki SDK (commercial/rewarded breaks).
   final adManager = AdManager();
 
   runApp(
@@ -104,9 +97,8 @@ void main() async {
     ),
   );
 
+  // Loading is complete once the first frame is up.
   WidgetsBinding.instance.addPostFrameCallback((_) {
-    adManager.initialize().catchError((Object e) {
-      debugPrint('AdManager init error: $e');
-    });
+    PokiSdk.gameLoadingFinished();
   });
 }

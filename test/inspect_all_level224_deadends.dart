@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arrow_escape/data/models/level.dart';
-import 'package:arrow_escape/data/models/arrow.dart';
-import 'package:arrow_escape/data/level_binary_codec.dart';
-import 'package:arrow_escape/data/level_generator/solver.dart';
+import 'package:arrowescape/data/models/level.dart';
+import 'package:arrowescape/data/models/arrow.dart';
+import 'package:arrowescape/data/level_binary_codec.dart';
+import 'package:arrowescape/data/level_generator/solver.dart';
 
 void main() {
   test('Test tapping every arrow in Level 224 to find dead ends', () {

@@ -1,4 +1,4 @@
-package com.arrowx.escape
+package com.arrowescape.game
 
 import android.os.Bundle
 import androidx.core.view.WindowCompat
