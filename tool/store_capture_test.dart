@@ -17,7 +17,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -65,11 +64,8 @@ void main() {
     await t.runAsync(() async {
       prefs = await SharedPreferences.getInstance();
       HttpOverrides.global = null;
-      await GoogleFonts.pendingFonts([
-        for (final w in [FontWeight.w400, FontWeight.w600, FontWeight.w700, FontWeight.w800, FontWeight.w900])
-          GoogleFonts.nunito(fontWeight: w)
-      ]);
-      for (final (family, asset) in [
+            for (final (family, asset) in [
+        ('Quicksand', 'assets/fonts/Quicksand-Regular.ttf'),
         ('MaterialIcons', 'fonts/MaterialIcons-Regular.otf'),
         ('packages/lucide_icons_flutter/Lucide', 'packages/lucide_icons_flutter/assets/lucide.ttf'),
       ]) {
@@ -201,8 +197,7 @@ void main() {
     // The game's own twist drawing code, painted large on a clear background.
     await t.runAsync(() async {
       HttpOverrides.global = null;
-      await GoogleFonts.pendingFonts([GoogleFonts.nunito(fontWeight: FontWeight.w900)]);
-      const u = 40.0, k = 6.0;
+            const u = 40.0, k = 6.0;
       const looks = {
         ArrowTwist.ice: (Color(0xFF9FDCF7), [Offset(4, 1), Offset(3, 1), Offset(2, 1), Offset(2, 2), Offset(1, 2), Offset(0, 2)], 0.0),
         ArrowTwist.spinner: (Color(0xFF3C4636), [Offset(3, 0), Offset(3, 1), Offset(2, 1), Offset(1, 1), Offset(1, 2), Offset(0, 2)], -1.5707963),

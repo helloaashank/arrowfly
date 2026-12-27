@@ -29,7 +29,7 @@ class AudioManager {
   bool get musicEnabled => _musicEnabled;
 
   final List<String> _exitSounds = [
-    'swoosh_18.mp3',
+    'swoosh.ogg',
   ];
   int _exitSoundIndex = 0;
 

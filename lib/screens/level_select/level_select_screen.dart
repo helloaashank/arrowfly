@@ -102,7 +102,7 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
                     ),
                     const SizedBox(width: 12),
                     Text('Select Level',
-                        style: AppFonts.nunito(
+                        style: AppFonts.quicksand(
                             fontSize: 22,
                             fontWeight: FontWeight.w800,
                             color: AppColors.textPrimary)),
@@ -187,7 +187,7 @@ class _Pill extends StatelessWidget {
               width: 1.5),
         ),
         child: Text(label,
-            style: AppFonts.nunito(
+            style: AppFonts.quicksand(
                 fontSize: 13,
                 fontWeight: FontWeight.w800,
                 color: AppColors.textPrimary)),
@@ -346,7 +346,7 @@ class _LevelCell extends StatelessWidget {
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text('$levelNumber',
-                      style: AppFonts.nunito(
+                      style: AppFonts.quicksand(
                         fontSize: levelNumber >= 100 ? 13 : 16,
                         fontWeight: FontWeight.w800,
                         color: AppColors.textPrimary,

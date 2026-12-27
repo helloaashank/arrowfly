@@ -1049,7 +1049,7 @@ class ArrowComponent extends PositionComponent with TapCallbacks, HasPaint {
     final textPainter = TextPainter(
       text: TextSpan(
         text: text,
-        style: AppFonts.nunito(
+        style: AppFonts.quicksand(
           color: Colors.white,
           fontSize: fontSize,
           fontWeight: FontWeight.w900,

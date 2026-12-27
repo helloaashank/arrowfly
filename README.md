@@ -46,7 +46,7 @@ Every arrow has a way out, but only if nothing is in front of it. Clear one path
 
 ### 1.3.10
 
-- The Nunito font is bundled, so a first launch without internet looks right
+- The Quicksand font is bundled (SIL Open Font License 1.1; see assets/fonts/OFL.txt), so a first launch without internet looks right
 - Combo praise ("Unstoppable!") is readable in the light theme
 
 ### Up to 1.3.9
@@ -344,7 +344,7 @@ test/               Tests and level-building scripts
 | Game engine and audio | `flame`, `flame_audio` |
 | State | `provider` |
 | Saved progress | `shared_preferences` |
-| UI | `google_fonts` (Nunito), `flutter_animate`, `confetti`, `lucide_icons_flutter` |
+| UI | `Quicksand` bundled TTFs (no runtime fetch), `flutter_animate`, `confetti`, `lucide_icons_flutter` |
 | Ads | `google_mobile_ads`, `unity_ads_plugin` |
 | Crash reports and updates | `firebase_crashlytics`, `in_app_update` |
 
@@ -395,7 +395,7 @@ Based on Arrow Escape by gtxPrime
 https://github.com/gtxPrime/arrow-escape
 ```
 
-Third-party packages, fonts and sounds keep their own licenses. Nunito is under the SIL Open Font License.
+Third-party packages, fonts and sounds keep their own licenses. Quicksand is under the SIL Open Font License 1.1 (assets/fonts/OFL.txt). All game sounds/music in assets/audio/ are synthesised by tool/make_audio.py.
 
 ## Star history
 

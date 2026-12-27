@@ -93,7 +93,7 @@ Play has no box for search keywords. It reads them from the title and descriptio
 
 ## Social hashtags (YouTube, Instagram, X)
 
-#ArrowEscape #PuzzleGame #BrainTeaser #LogicPuzzle #MobileGame #AndroidGames #IndieGame #IndieDev #CasualGames #DailyPuzzle
+#arrowfly #PuzzleGame #BrainTeaser #LogicPuzzle #MobileGame #AndroidGames #IndieGame #IndieDev #CasualGames #DailyPuzzle
 
 ## Images
 

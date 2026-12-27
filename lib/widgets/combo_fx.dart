@@ -42,7 +42,7 @@ class ComboMeter extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = comboColor(combo);
     final grow = (combo / 16).clamp(0.0, 1.0);
-    TextStyle style(double size) => AppFonts.nunito(
+    TextStyle style(double size) => AppFonts.quicksand(
           fontSize: size,
           fontWeight: FontWeight.w900,
           color: Colors.white,

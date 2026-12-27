@@ -200,7 +200,7 @@ class TwistArt {
         final tp = TextPainter(
           text: TextSpan(
             text: '${value ?? ''}',
-            style: AppFonts.nunito(
+            style: AppFonts.quicksand(
               color: accent,
               fontSize: rr * ((value ?? 0) >= 10 ? 0.95 : 1.15),
               fontWeight: FontWeight.w900,

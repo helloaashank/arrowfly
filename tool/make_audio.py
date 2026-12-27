@@ -240,6 +240,31 @@ def juice():
     save("coin.ogg", .4 * mix([(0, mallet(95, .7)), (.055, mallet(100))], .4))
 
 
-for f in (menu, game, boss, sfx, juice):
+
+def click_and_swoosh():
+    """Original click + arrow-exit swoosh, synthesised here (no external files).
+
+    click.ogg: short smoothed-noise burst with a sine blip.
+    swoosh.ogg: band-passed noise sweep with a raised-cosine envelope.
+    """
+    def env(n, a, d):
+        t = np.arange(n) / SR
+        e = np.minimum(1, t / max(a, 1e-4)) * np.exp(-np.maximum(0, t - a) / d)
+        f = min(n, int(0.01 * SR)); e[-f:] *= np.linspace(1, 0, f)
+        return e
+    rng2 = np.random.default_rng(11)
+    n = int(0.12 * SR); t = np.arange(n) / SR
+    sm = np.convolve(rng2.standard_normal(n), np.ones(5) / 5, mode="same")
+    click = 0.6 * sm * np.exp(-t / 0.03) + 0.35 * np.sin(2 * np.pi * 1800 * t) * np.exp(-t / 0.02)
+    click *= env(n, 0.001, 0.05); click /= np.max(np.abs(click)) + 1e-9
+    save("click.ogg", 0.8 * click)
+    rng3 = np.random.default_rng(23)
+    n = int(0.35 * SR); t = np.arange(n) / SR
+    X = np.fft.rfft(rng3.standard_normal(n)); f = np.fft.rfftfreq(n, 1 / SR)
+    H = 1 / (1 + (800 / np.maximum(f, 1)) ** 4) / (1 + (f / 6000) ** 4)
+    sw = np.fft.irfft(X * H, n); sw /= np.max(np.abs(sw)) + 1e-9
+    save("swoosh.ogg", 0.85 * sw * (np.sin(np.pi * t / t[-1]) ** 2))
+
+for f in (menu, game, boss, sfx, juice, click_and_swoosh):
     if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]:
         f()

@@ -58,24 +58,24 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
             Icon(LucideIcons.flame, color: AppColors.streakFire),
             const SizedBox(width: 8),
             Text('Save your streak?',
-                style: AppFonts.nunito(
+                style: AppFonts.quicksand(
                     fontWeight: FontWeight.w900, color: AppColors.textPrimary)),
           ]),
           content: Text(
             'You missed a day and your $broken-day streak ended. Watch a short video to keep it going.',
-            style: AppFonts.nunito(color: AppColors.textSecondary),
+            style: AppFonts.quicksand(color: AppColors.textSecondary),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
               child: Text('Let it go',
-                  style: AppFonts.nunito(color: AppColors.textSecondary)),
+                  style: AppFonts.quicksand(color: AppColors.textSecondary)),
             ),
             FilledButton.icon(
               onPressed: () => Navigator.pop(ctx, true),
               icon: const Icon(LucideIcons.clapperboard, size: 18),
               label: Text('Watch & Save',
-                  style: AppFonts.nunito(fontWeight: FontWeight.w800)),
+                  style: AppFonts.quicksand(fontWeight: FontWeight.w800)),
             ),
           ],
         ),
@@ -136,14 +136,14 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(title,
-                              style: AppFonts.nunito(
+                              style: AppFonts.quicksand(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w900,
                                   color: AppColors.textPrimary)),
                           Text(subtitle,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: AppFonts.nunito(
+                              style: AppFonts.quicksand(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.textSecondary)),
@@ -197,13 +197,13 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
               Icon(icon, color: color, size: 18),
               const SizedBox(width: 5),
               Text(value,
-                  style: AppFonts.nunito(
+                  style: AppFonts.quicksand(
                       fontSize: 16,
                       fontWeight: FontWeight.w900,
                       color: AppColors.textPrimary)),
             ]),
             Text(label,
-                style: AppFonts.nunito(
+                style: AppFonts.quicksand(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textSecondary)),
@@ -360,7 +360,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                               const SizedBox(width: 6),
                               Text(
                                 '${progress.coins}',
-                                style: AppFonts.nunito(
+                                style: AppFonts.quicksand(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w900,
                                   color: AppColors.textPrimary,
@@ -423,7 +423,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                   // ── Center Title "arrowfly" ──
                   Text(
                     AppConstants.appName,
-                    style: AppFonts.nunito(
+                    style: AppFonts.quicksand(
                       fontSize: 40,
                       fontWeight: FontWeight.w900,
                       color: AppColors.textPrimary,
@@ -596,7 +596,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                           SnackBar(
                             content: Text(
                               'Level $lvl is locked!',
-                              style: AppFonts.nunito(
+                              style: AppFonts.quicksand(
                                 fontWeight: FontWeight.w800,
                                 color: Colors.white,
                               ),
@@ -639,7 +639,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                             fit: BoxFit.scaleDown,
                             child: Text(
                               '$lvl',
-                              style: AppFonts.nunito(
+                              style: AppFonts.quicksand(
                                 fontSize: isCurrent
                                     ? (lvl >= 100 ? 14 : 18)
                                     : (lvl >= 100 ? 11 : 14),
@@ -755,7 +755,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                 children: [
                   Text(
                     _isNavigating ? 'Loading…' : 'Play Now',
-                    style: AppFonts.nunito(
+                    style: AppFonts.quicksand(
                       fontSize: 18,
                       fontWeight: FontWeight.w900,
                       color: Colors.white,
@@ -764,7 +764,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                   ),
                   Text(
                     'Level ${progress.currentLevel} • $diffLabel',
-                    style: AppFonts.nunito(
+                    style: AppFonts.quicksand(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: Colors.white.withValues(alpha: 0.85),

@@ -65,7 +65,7 @@ class ArrowPuzzleApp extends StatelessWidget {
           seedColor: AppColors.primary,
           brightness: Brightness.light,
         ),
-        textTheme: AppFonts.nunitoTextTheme(
+        textTheme: AppFonts.quicksandTextTheme(
           ThemeData.light().textTheme,
         ),
         scaffoldBackgroundColor: AppColors.background,
@@ -76,7 +76,7 @@ class ArrowPuzzleApp extends StatelessWidget {
           seedColor: AppColors.primary,
           brightness: Brightness.dark,
         ),
-        textTheme: AppFonts.nunitoTextTheme(
+        textTheme: AppFonts.quicksandTextTheme(
           ThemeData.dark().textTheme,
         ),
         scaffoldBackgroundColor: AppColors.background,

@@ -82,7 +82,7 @@ class _SplashScreenState extends State<SplashScreen>
               // Tagline
               Text(
                 'Slide. Clear. Conquer.',
-                style: AppFonts.nunito(
+                style: AppFonts.quicksand(
                   fontSize: 16,
                   color: AppColors.textSecondary,
                   letterSpacing: 2,
@@ -151,7 +151,7 @@ class _SplashScreenState extends State<SplashScreen>
                                   : progress < 0.9
                                       ? 'Generating levels…'
                                       : 'Almost ready…',
-                              style: AppFonts.nunito(
+                              style: AppFonts.quicksand(
                                 fontSize: 12,
                                 color: AppColors.textSecondary.withValues(alpha: 0.8),
                                 fontWeight: FontWeight.w600,
@@ -189,7 +189,7 @@ class _SplashScreenState extends State<SplashScreen>
         const SizedBox(height: 16),
         Text(
           'arrowfly',
-          style: AppFonts.nunito(
+          style: AppFonts.quicksand(
             fontSize: 42,
             fontWeight: FontWeight.w900,
             color: AppColors.textPrimary,

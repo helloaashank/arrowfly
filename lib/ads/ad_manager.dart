@@ -161,7 +161,7 @@ class AdManager {
             result == RewardResult.unavailable
                 ? 'No video available right now. Please try again in a moment.'
                 : 'Video closed early — no reward this time.',
-            style: AppFonts.nunito(
+            style: AppFonts.quicksand(
                 fontWeight: FontWeight.w800, color: Colors.white),
           ),
           backgroundColor: const Color(0xFFC0392B),
@@ -211,7 +211,7 @@ class _AdLoader extends StatelessWidget {
               const SizedBox(height: 16),
               Text(
                 'Loading Ad...',
-                style: AppFonts.nunito(
+                style: AppFonts.quicksand(
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
                   color: AppColors.textPrimary,

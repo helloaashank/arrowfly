@@ -1,23 +1,24 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// The app's font ships inside it, so a first launch without internet
-/// still looks right.
+/// still looks right. Quicksand is bundled as assets (see pubspec.yaml
+/// and assets/fonts/OFL.txt) — nothing is fetched at runtime.
 void main() {
-  testWidgets('every Nunito weight loads without internet', (t) async {
-    GoogleFonts.config.allowRuntimeFetching = false;
-    addTearDown(() => GoogleFonts.config.allowRuntimeFetching = true);
-    await t.runAsync(() => GoogleFonts.pendingFonts([
-          for (final w in [
-            FontWeight.w400,
-            FontWeight.w600,
-            FontWeight.w700,
-            FontWeight.w800,
-            FontWeight.w900,
-          ])
-            GoogleFonts.nunito(fontWeight: w),
-        ]));
+  testWidgets('every bundled Quicksand weight loads without internet',
+      (t) async {
+    await t.runAsync(() async {
+      final loader = FontLoader('Quicksand');
+      for (final asset in [
+        'assets/fonts/Quicksand-Regular.ttf',
+        'assets/fonts/Quicksand-Medium.ttf',
+        'assets/fonts/Quicksand-SemiBold.ttf',
+        'assets/fonts/Quicksand-Bold.ttf',
+      ]) {
+        loader.addFont(rootBundle.load(asset));
+      }
+      await loader.load();
+    });
     expect(t.takeException(), isNull);
   });
 }

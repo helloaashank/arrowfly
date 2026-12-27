@@ -16,7 +16,7 @@ ICE, TEAL, PINK, GHOST = (47, 143, 203), (0, 168, 150), (224, 64, 138), (139, 10
 
 
 def font(size, weight='Black'):
-    return ImageFont.truetype(f'assets/fonts/Nunito-{weight}.ttf', size)
+    return ImageFont.truetype(f'assets/fonts/Quicksand-{weight}.ttf', size)
 
 
 def backdrop(a, b, seed, size=(W, H)):

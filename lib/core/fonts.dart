@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Bundled Quicksand typography — replacement for `AppFonts.nunito(...)`.
+/// Bundled Quicksand typography.
 ///
 /// The Quicksand TTFs ship in `assets/fonts/` and are declared in
 /// `pubspec.yaml`, so text renders with zero network access (Poki blocks
@@ -10,9 +10,8 @@ class AppFonts {
 
   static const String family = 'Quicksand';
 
-  /// Drop-in replacement for `AppFonts.nunito(...)` with the same
-  /// named parameters used across the codebase.
-  static TextStyle nunito({
+  /// Quicksand text style with the named parameters used across the codebase.
+  static TextStyle quicksand({
     Color? color,
     double? fontSize,
     FontWeight? fontWeight,
@@ -46,8 +45,8 @@ class AppFonts {
     );
   }
 
-  /// Drop-in replacement for `AppFonts.nunitoTextTheme(base)`.
-  static TextTheme nunitoTextTheme(TextTheme base) {
+  /// Quicksand text theme applied to [base].
+  static TextTheme quicksandTextTheme(TextTheme base) {
     return base.apply(fontFamily: family);
   }
 }

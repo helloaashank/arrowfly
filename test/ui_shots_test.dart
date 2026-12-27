@@ -15,12 +15,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Renders the real screens to PNGs in build/ui_shots for a quick visual
-/// check, and fails on layout overflow. Needs internet for the Nunito font.
+/// check, and fails on layout overflow. Uses the bundled Quicksand font, so it works offline.
 void main() {
   setUp(() {
     final m = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -63,11 +62,8 @@ void main() {
     await t.runAsync(() async {
       prefs = await SharedPreferences.getInstance();
       HttpOverrides.global = null;
-      await GoogleFonts.pendingFonts([
-        for (final w in [FontWeight.w400, FontWeight.w600, FontWeight.w700, FontWeight.w800, FontWeight.w900])
-          GoogleFonts.nunito(fontWeight: w)
-      ]);
-      for (final (family, asset) in [
+            for (final (family, asset) in [
+        ('Quicksand', 'assets/fonts/Quicksand-Regular.ttf'),
         ('MaterialIcons', 'fonts/MaterialIcons-Regular.otf'),
         ('packages/lucide_icons_flutter/Lucide', 'packages/lucide_icons_flutter/assets/lucide.ttf'),
       ]) {

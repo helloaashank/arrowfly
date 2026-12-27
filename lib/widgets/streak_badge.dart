@@ -56,14 +56,14 @@ class StreakBadge extends StatelessWidget {
                   duration: 800.ms),
           const SizedBox(width: 6),
           Text('$days',
-              style: AppFonts.nunito(
+              style: AppFonts.quicksand(
                 fontSize: 15,
                 fontWeight: FontWeight.w800,
                 color: _color,
               )),
           const SizedBox(width: 2),
           Text('days',
-              style: AppFonts.nunito(
+              style: AppFonts.quicksand(
                 fontSize: 11,
                 color: _color.withValues(alpha: 0.7),
               )),

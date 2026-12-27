@@ -45,7 +45,7 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     const SizedBox(width: 12),
                     Text('Settings',
-                        style: AppFonts.nunito(
+                        style: AppFonts.quicksand(
                             fontSize: 22,
                             fontWeight: FontWeight.w800,
                             color: AppColors.textPrimary)),
@@ -115,7 +115,7 @@ class SettingsScreen extends StatelessWidget {
                             dropdownColor: AppColors.surface,
                             icon: Icon(Icons.arrow_drop_down,
                                 color: AppColors.textPrimary),
-                            style: AppFonts.nunito(
+                            style: AppFonts.quicksand(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
                               color: AppColors.textPrimary,
@@ -164,21 +164,21 @@ class SettingsScreen extends StatelessWidget {
                       const Spacer(),
                       Text(
                         '${AppConstants.appName} v1.3.10',
-                        style: AppFonts.nunito(
+                        style: AppFonts.quicksand(
                             color: AppColors.textMuted, fontSize: 12),
                       ),
                       Text(AppConstants.packageId,
-                          style: AppFonts.nunito(
+                          style: AppFonts.quicksand(
                               color: AppColors.textMuted, fontSize: 11)),
                       const SizedBox(height: 8),
                       Text(
                         'Based on Arrow Escape by gtxPrime',
-                        style: AppFonts.nunito(
+                        style: AppFonts.quicksand(
                             color: AppColors.textMuted, fontSize: 11),
                       ),
                       Text(
                         'https://github.com/gtxPrime/arrow-escape',
-                        style: AppFonts.nunito(
+                        style: AppFonts.quicksand(
                             color: AppColors.textMuted, fontSize: 11),
                       ),
                       const SizedBox(height: 16),
@@ -236,7 +236,7 @@ class _SettingsTile extends StatelessWidget {
             ),
             const SizedBox(width: 14),
             Text(label,
-                style: AppFonts.nunito(
+                style: AppFonts.quicksand(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: AppColors.textPrimary)),
