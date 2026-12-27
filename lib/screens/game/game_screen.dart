@@ -178,8 +178,8 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         AppConstants.levelTypeFor(_level.levelNumber).isSpecial && !_isZen
             ? MusicTrack.boss
             : MusicTrack.game);
-    // Poki: active gameplay begins once the level is playable.
-    PokiSdk.gameplayStart();
+    // Poki: gameplayStart() fires on the player's first input (see
+    // _onArrowExited), not on level load.
   }
 
   void _onGameStateChanged() {
@@ -330,6 +330,8 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
   void _onArrowExited(int arrowsInMove) {
     if (!mounted) return;
+    // Poki: first real player input in this level.
+    PokiSdk.gameplayStart();
     final now = DateTime.now();
     final last = _lastExitAt;
     _lastExitAt = now;

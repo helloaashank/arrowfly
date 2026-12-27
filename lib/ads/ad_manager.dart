@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../core/audio_manager.dart';
 import '../core/app_colors.dart';
 import '../core/constants.dart';
 import '../core/fonts.dart';
@@ -71,6 +72,25 @@ class AdManager {
     _lastFullscreenClosedAt = DateTime.now();
   }
 
+  /// Poki requires game audio to mute during ad playback. Duck the music
+  /// (remembering the player's own setting) and restore it afterwards.
+  bool _duckedMusic = false;
+
+  void _duckAudioForAd() {
+    final audio = AudioManager.instance;
+    if (audio.musicEnabled) {
+      _duckedMusic = true;
+      audio.setMusicEnabled(false);
+    }
+  }
+
+  void _restoreAudioAfterAd() {
+    if (_duckedMusic) {
+      _duckedMusic = false;
+      AudioManager.instance.setMusicEnabled(true);
+    }
+  }
+
   // ── Interstitial pacing ───────────────────────────────────────────────────────
 
   /// Counts a finished level towards the next interstitial. Never shows one.
@@ -103,10 +123,12 @@ class AdManager {
     if (_showingFullscreen || !adsEnabled) return;
     if (!_interstitialAllowed(levelNumber)) return;
     _onFullscreenOpened();
+    _duckAudioForAd();
     _levelsSinceLastInterstitial = 0;
     try {
       await PokiSdk.commercialBreak();
     } finally {
+      _restoreAudioAfterAd();
       _onFullscreenClosed();
     }
   }
@@ -117,6 +139,7 @@ class AdManager {
   Future<RewardResult> showRewarded({VoidCallback? onShown}) async {
     if (_showingFullscreen || !adsEnabled) return RewardResult.unavailable;
     _onFullscreenOpened();
+    _duckAudioForAd();
     onShown?.call();
     try {
       final earned = await PokiSdk.rewardedBreak();
@@ -124,6 +147,7 @@ class AdManager {
     } catch (_) {
       return RewardResult.unavailable;
     } finally {
+      _restoreAudioAfterAd();
       _onFullscreenClosed();
     }
   }
