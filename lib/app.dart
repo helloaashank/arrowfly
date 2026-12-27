@@ -56,7 +56,7 @@ class ArrowPuzzleApp extends StatelessWidget {
     ));
 
     return MaterialApp(
-      title: 'arrowescape',
+      title: 'arrowfly',
       debugShowCheckedModeBanner: false,
       themeMode: themeMode,
       theme: ThemeData(

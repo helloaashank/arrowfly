@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arrowescape/data/level_generator/level_generator.dart';
-import 'package:arrowescape/data/level_generator/solver.dart';
-import 'package:arrowescape/core/constants.dart';
+import 'package:arrowfly/data/level_generator/level_generator.dart';
+import 'package:arrowfly/data/level_generator/solver.dart';
+import 'package:arrowfly/core/constants.dart';
 
 void main() {
   group('LevelSolver', () {

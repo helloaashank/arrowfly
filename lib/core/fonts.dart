@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
-/// Bundled Nunito typography — replacement for `AppFonts.nunito(...)`.
+/// Bundled Quicksand typography — replacement for `AppFonts.nunito(...)`.
 ///
-/// The Nunito TTFs already ship in `assets/fonts/` and are declared in
+/// The Quicksand TTFs ship in `assets/fonts/` and are declared in
 /// `pubspec.yaml`, so text renders with zero network access (Poki blocks
 /// all external requests and rejects runtime font fetching).
 class AppFonts {
   AppFonts._();
 
-  static const String family = 'Nunito';
+  static const String family = 'Quicksand';
 
   /// Drop-in replacement for `AppFonts.nunito(...)` with the same
   /// named parameters used across the codebase.

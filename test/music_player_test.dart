@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:arrowescape/core/music_player.dart';
+import 'package:arrowfly/core/music_player.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:audioplayers_platform_interface/audioplayers_platform_interface.dart';
 import 'package:flutter/widgets.dart';

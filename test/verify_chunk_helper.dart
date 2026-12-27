@@ -2,11 +2,11 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
-import 'package:arrowescape/data/level_generator/level_generator_v2.dart';
-import 'package:arrowescape/data/level_generator/solver.dart';
-import 'package:arrowescape/data/models/arrow.dart';
-import 'package:arrowescape/data/models/level.dart';
-import 'package:arrowescape/core/constants.dart';
+import 'package:arrowfly/data/level_generator/level_generator_v2.dart';
+import 'package:arrowfly/data/level_generator/solver.dart';
+import 'package:arrowfly/data/models/arrow.dart';
+import 'package:arrowfly/data/models/level.dart';
+import 'package:arrowfly/core/constants.dart';
 
 // =============================================================================
 //  Verify & cache one chunk of levels.

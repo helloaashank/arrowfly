@@ -1,15 +1,15 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:arrowescape/ads/ad_manager.dart';
-import 'package:arrowescape/core/app_colors.dart';
-import 'package:arrowescape/data/repositories/level_repository.dart';
-import 'package:arrowescape/data/repositories/progress_repository.dart';
-import 'package:arrowescape/screens/game/game_screen.dart';
-import 'package:arrowescape/screens/level_select/level_select_screen.dart';
-import 'package:arrowescape/screens/main_menu/main_menu_screen.dart';
-import 'package:arrowescape/game/arrow_puzzle_game.dart';
-import 'package:arrowescape/game/board_sim.dart';
+import 'package:arrowfly/ads/ad_manager.dart';
+import 'package:arrowfly/core/app_colors.dart';
+import 'package:arrowfly/data/repositories/level_repository.dart';
+import 'package:arrowfly/data/repositories/progress_repository.dart';
+import 'package:arrowfly/screens/game/game_screen.dart';
+import 'package:arrowfly/screens/level_select/level_select_screen.dart';
+import 'package:arrowfly/screens/main_menu/main_menu_screen.dart';
+import 'package:arrowfly/game/arrow_puzzle_game.dart';
+import 'package:arrowfly/game/board_sim.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';

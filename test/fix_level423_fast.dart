@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arrowescape/data/models/level.dart';
-import 'package:arrowescape/data/level_binary_codec.dart';
+import 'package:arrowfly/data/models/level.dart';
+import 'package:arrowfly/data/level_binary_codec.dart';
 
 void main() {
   test('Fast fix Level 423 in chunk_5.json and rebuild levels.bin', () {

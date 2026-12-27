@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arrowescape/data/level_generator/level_generator.dart';
+import 'package:arrowfly/data/level_generator/level_generator.dart';
 
 void main() {
   test('Debug Level 232 generation', () {

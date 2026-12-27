@@ -1,9 +1,9 @@
 // ignore_for_file: avoid_print
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arrowescape/data/level_generator/level_generator_v2.dart';
-import 'package:arrowescape/data/level_binary_codec.dart';
-import 'package:arrowescape/data/models/level.dart';
+import 'package:arrowfly/data/level_generator/level_generator_v2.dart';
+import 'package:arrowfly/data/level_binary_codec.dart';
+import 'package:arrowfly/data/models/level.dart';
 
 /// Generates all 500 levels and writes them to assets/levels.bin
 /// in a compact binary format.

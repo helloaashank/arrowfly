@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 import 'dart:convert';
 import 'dart:io';
-import 'package:arrowescape/data/level_generator/level_generator.dart';
+import 'package:arrowfly/data/level_generator/level_generator.dart';
 
 /// Minimum arrow count for a non-tutorial level to be considered valid.
 /// Catches cases where the generator accepted a nearly-empty layout

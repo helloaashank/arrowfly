@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arrowescape/data/level_generator/level_generator.dart';
-import 'package:arrowescape/data/level_generator/solver.dart';
-import 'package:arrowescape/data/models/level.dart';
-import 'package:arrowescape/data/level_binary_codec.dart';
+import 'package:arrowfly/data/level_generator/level_generator.dart';
+import 'package:arrowfly/data/level_generator/solver.dart';
+import 'package:arrowfly/data/models/level.dart';
+import 'package:arrowfly/data/level_binary_codec.dart';
 
 void main() {
   test('Update Tutorial Levels 1-3 with 2-dot arrows, verify solvability, and rebuild levels.bin', () {

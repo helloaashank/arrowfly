@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arrowescape/data/models/level.dart';
-import 'package:arrowescape/data/models/arrow.dart';
-import 'package:arrowescape/data/level_generator/solver.dart';
+import 'package:arrowfly/data/models/level.dart';
+import 'package:arrowfly/data/models/arrow.dart';
+import 'package:arrowfly/data/level_generator/solver.dart';
 
 void main() {
   test('Inspect Level 224 bottom-left arrows and deadlocks', () {

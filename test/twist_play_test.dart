@@ -1,12 +1,12 @@
 import 'dart:io';
 
-import 'package:arrowescape/core/audio_manager.dart';
-import 'package:arrowescape/data/level_binary_codec_v3.dart';
-import 'package:arrowescape/data/models/arrow.dart';
-import 'package:arrowescape/data/models/level.dart';
-import 'package:arrowescape/data/twists/twist_assigner.dart';
-import 'package:arrowescape/game/board_sim.dart';
-import 'package:arrowescape/game/game_state.dart';
+import 'package:arrowfly/core/audio_manager.dart';
+import 'package:arrowfly/data/level_binary_codec_v3.dart';
+import 'package:arrowfly/data/models/arrow.dart';
+import 'package:arrowfly/data/models/level.dart';
+import 'package:arrowfly/data/twists/twist_assigner.dart';
+import 'package:arrowfly/game/board_sim.dart';
+import 'package:arrowfly/game/game_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Plays whole levels through the real [GameState] (not just the simulator).

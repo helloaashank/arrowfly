@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arrowescape/data/models/level.dart';
-import 'package:arrowescape/data/models/arrow.dart';
-import 'package:arrowescape/data/level_binary_codec.dart';
+import 'package:arrowfly/data/models/level.dart';
+import 'package:arrowfly/data/models/arrow.dart';
+import 'package:arrowfly/data/level_binary_codec.dart';
 
 void main() {
   test('Remove infinite loop dot from Level 423 and rebuild levels.bin', () {

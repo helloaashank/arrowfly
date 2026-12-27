@@ -10,9 +10,9 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arrowescape/data/level_generator/level_generator_v3.dart';
-import 'package:arrowescape/data/models/level.dart';
-import 'package:arrowescape/game/board_sim.dart';
+import 'package:arrowfly/data/level_generator/level_generator_v3.dart';
+import 'package:arrowfly/data/models/level.dart';
+import 'package:arrowfly/game/board_sim.dart';
 
 const _from = int.fromEnvironment('FROM', defaultValue: 1501);
 const _to = int.fromEnvironment('TO', defaultValue: 2000);

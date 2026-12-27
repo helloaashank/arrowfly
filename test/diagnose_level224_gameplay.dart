@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arrowescape/data/models/level.dart';
-import 'package:arrowescape/data/models/arrow.dart';
-import 'package:arrowescape/data/level_binary_codec.dart';
-import 'package:arrowescape/data/level_generator/solver.dart';
-import 'package:arrowescape/game/game_state.dart';
+import 'package:arrowfly/data/models/level.dart';
+import 'package:arrowfly/data/models/arrow.dart';
+import 'package:arrowfly/data/level_binary_codec.dart';
+import 'package:arrowfly/data/level_generator/solver.dart';
+import 'package:arrowfly/game/game_state.dart';
 
 void main() {
   test('Diagnose Level 224 gameplay and moves', () {

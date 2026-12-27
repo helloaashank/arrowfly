@@ -1,22 +1,18 @@
 <div align="center">
 
-<img src="assets/images/logo.png" alt="arrowescape logo" width="120" height="120" />
+<img src="assets/images/logo.png" alt="arrowfly logo" width="120" height="120" />
 
-# arrowescape
+# arrowfly
 
 **Tap an arrow, send it off the board, find the right order. A 2,000-level puzzle game built with Flutter and Flame.**
 
 <p>
-  <a href="https://github.com/gtxPrime/arrow-escape/stargazers"><img src="https://img.shields.io/github/stars/gtxPrime/arrow-escape?style=for-the-badge&color=yellow" alt="Stars" /></a>
-  <a href="https://github.com/gtxPrime/arrow-escape/network/members"><img src="https://img.shields.io/github/forks/gtxPrime/arrow-escape?style=for-the-badge&color=orange" alt="Forks" /></a>
-  <a href="https://github.com/gtxPrime/arrow-escape/issues"><img src="https://img.shields.io/github/issues/gtxPrime/arrow-escape?style=for-the-badge&color=blue" alt="Issues" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT_%2B_Attribution-brightgreen?style=for-the-badge" alt="License: MIT with attribution" /></a>
   <img src="https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white&style=for-the-badge" alt="Platform: Android" />
 </p>
 
-<a href="https://play.google.com/store/apps/details?id=com.arrowx.escape"><b>Get it on Google Play</b></a> · <a href="https://github.com/gtxPrime/arrow-escape/releases/latest"><b>GitHub releases</b></a>
 
-<img src="store_listing/feature_graphic.png" alt="arrowescape banner" width="100%" />
+<img src="store_listing/feature_graphic.png" alt="arrowfly banner" width="100%" />
 
 </div>
 

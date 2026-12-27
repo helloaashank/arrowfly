@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arrowescape/data/level_generator/level_generator.dart';
+import 'package:arrowfly/data/level_generator/level_generator.dart';
 import 'verify_helpers.dart';
 
 void main() {

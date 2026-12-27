@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arrowescape/data/models/level.dart';
-import 'package:arrowescape/data/level_generator/level_generator_v2.dart';
-import 'package:arrowescape/data/level_generator/mask_generator_v2.dart';
-import 'package:arrowescape/data/level_generator/solver.dart';
-import 'package:arrowescape/data/level_binary_codec.dart';
+import 'package:arrowfly/data/models/level.dart';
+import 'package:arrowfly/data/level_generator/level_generator_v2.dart';
+import 'package:arrowfly/data/level_generator/mask_generator_v2.dart';
+import 'package:arrowfly/data/level_generator/solver.dart';
+import 'package:arrowfly/data/level_binary_codec.dart';
 
 void main() {
   test('Redesign Level 224 as a Dog Face pattern', () {

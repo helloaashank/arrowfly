@@ -420,7 +420,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
 
                   const Spacer(flex: 2),
 
-                  // ── Center Title "arrowescape" ──
+                  // ── Center Title "arrowfly" ──
                   Text(
                     AppConstants.appName,
                     style: AppFonts.nunito(

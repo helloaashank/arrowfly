@@ -4,8 +4,8 @@ class AppConstants {
   AppConstants._();
 
   // App identity
-  static const String appName = 'arrowescape';
-  static const String packageId = 'com.arrowescape.game';
+  static const String appName = 'arrowfly';
+  static const String packageId = 'com.arrowfly.game';
 
   // Grid sizes: 10×10 minimum at level 1, up to 35×35 target (hard cap 40).
   // • Normal: 10×10 at level 4 → 35×35 around level 300+

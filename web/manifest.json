@@ -1,11 +1,11 @@
 {
-    "name": "arrowescape",
-    "short_name": "arrowescape",
+    "name": "arrowfly",
+    "short_name": "arrowfly",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "arrowescape — slide arrows out of the grid.",
+    "description": "arrowfly — slide arrows out of the grid.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

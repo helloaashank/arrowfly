@@ -1,14 +1,14 @@
 import 'dart:io';
 import 'dart:math';
 
-import 'package:arrowescape/core/audio_manager.dart';
-import 'package:arrowescape/data/level_binary_codec.dart';
-import 'package:arrowescape/data/level_binary_codec_v3.dart';
-import 'package:arrowescape/data/models/arrow.dart';
-import 'package:arrowescape/data/models/level.dart';
-import 'package:arrowescape/game/arrow_puzzle_game.dart';
-import 'package:arrowescape/game/board_sim.dart';
-import 'package:arrowescape/game/game_state.dart';
+import 'package:arrowfly/core/audio_manager.dart';
+import 'package:arrowfly/data/level_binary_codec.dart';
+import 'package:arrowfly/data/level_binary_codec_v3.dart';
+import 'package:arrowfly/data/models/arrow.dart';
+import 'package:arrowfly/data/models/level.dart';
+import 'package:arrowfly/game/arrow_puzzle_game.dart';
+import 'package:arrowfly/game/board_sim.dart';
+import 'package:arrowfly/game/game_state.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

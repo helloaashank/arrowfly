@@ -1,13 +1,13 @@
-# Arrow Escape: Google Play listing (1.3.10)
+# arrowfly: Google Play listing (1.3.10)
 
 ## App name (max 30)
 
-Arrow Escape: Puzzle Game
+arrowfly: Puzzle Game
 
 Alternatives:
 
-- Arrow Escape: Tap Puzzle
-- Arrow Escape: Brain Puzzle
+- arrowfly: Tap Puzzle
+- arrowfly: Brain Puzzle
 
 ## Short description (max 80)
 
@@ -22,7 +22,7 @@ Alternatives:
 
 Every arrow has a way out. Can you find the right order?
 
-Arrow Escape is a logic puzzle you can learn in seconds. Tap an arrow and it shoots off the board, but only if nothing is in its way. Clear one path, open the next, and empty the whole board before you lose your three hearts.
+arrowfly is a logic puzzle you can learn in seconds. Tap an arrow and it shoots off the board, but only if nothing is in its way. Clear one path, open the next, and empty the whole board before you lose your three hearts.
 
 It starts with a handful of arrows. Soon you are untangling boards packed with more than a hundred!
 
@@ -61,7 +61,7 @@ Tap a blocked arrow and you lose a heart, so think first!
 
 Two minutes or a whole evening, there is always one more arrow to free.
 
-Download Arrow Escape and find the way out!
+Download arrowfly and find the way out!
 
 ## What's new in 1.3.10 (max 500)
 

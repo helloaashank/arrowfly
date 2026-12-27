@@ -26,7 +26,7 @@ val admobAppId = keystoreProperties.getProperty("admobAppId")
     ?: "ca-app-pub-3044335875753764~1764036598"
 
 android {
-    namespace = "com.arrowescape.game"
+    namespace = "com.arrowfly.game"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -36,7 +36,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.arrowescape.game"
+        applicationId = "com.arrowfly.game"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

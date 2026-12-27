@@ -1,9 +1,9 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arrowescape/data/level_generator/level_generator.dart';
-import 'package:arrowescape/data/level_generator/solver.dart';
-import 'package:arrowescape/data/models/arrow.dart';
-import 'package:arrowescape/data/models/level.dart';
+import 'package:arrowfly/data/level_generator/level_generator.dart';
+import 'package:arrowfly/data/level_generator/solver.dart';
+import 'package:arrowfly/data/models/arrow.dart';
+import 'package:arrowfly/data/models/level.dart';
 
 /// Runs all checks on a range of levels and logs progress to the given file.
 void verifyLevelRange(int start, int end, String logFileName) {

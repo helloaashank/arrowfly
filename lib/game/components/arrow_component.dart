@@ -1042,7 +1042,7 @@ class ArrowComponent extends PositionComponent with TapCallbacks, HasPaint {
         ..strokeWidth = (cellSize * 0.045).clamp(1.4, 2.4),
     );
 
-    // ── 6. Remaining Count Number (Bold Nunito centered in lock body) ──────────
+    // ── 6. Remaining Count Number (Bold Quicksand centered in lock body) ──────────
     final String text = '$remaining';
     final double fontSize = (bodyH * 0.64).clamp(10.0, 20.0);
 
