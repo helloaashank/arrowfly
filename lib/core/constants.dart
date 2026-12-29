@@ -22,10 +22,8 @@ class AppConstants {
   static const int bossLevelEvery = 3; // Every 3rd level is BOSS
   static const int godLevelEvery = 5; // Every 5th level is GOD (overrides boss)
 
-  // Ads — Poki build: no mobile ad SDKs (Poki rejects them).
-  // Monetisation is exclusively via the Poki HTML5 SDK
-  // (commercialBreak / rewardedBreak). Kept as empty placeholders so any
-  // legacy references still compile.
+  // Poki provides and serves the actual ad inventory through its HTML5 SDK.
+  // This game calls only Poki ad breaks; no third-party ad networks are used.
   static const String admobAppIdAndroid = '';
   static const String admobBannerUnitId = '';
   static const String admobInterstitialUnitId = '';
@@ -36,7 +34,7 @@ class AppConstants {
   static const String unityRewardedAdId = '';
   static const bool unityTestMode = false;
 
-  // Ad Network Feature Toggles (Poki)
+  // Ad network feature toggles (Poki only)
   static const bool enableAdMob = false;
   static const bool enableUnityAds = false;
   static const bool enableAppLovin = false;

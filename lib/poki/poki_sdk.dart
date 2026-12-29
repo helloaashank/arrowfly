@@ -99,7 +99,7 @@ class PokiSdk {
     }
   }
 
-  /// Interstitial ad break. Resolves when the break ends; never throws.
+  /// Requests a Poki-served commercial break. Poki controls ad delivery.
   static Future<void> commercialBreak() async {
     final sdk = _poki;
     if (sdk == null) return;
@@ -111,8 +111,7 @@ class PokiSdk {
     }
   }
 
-  /// Rewarded ad break. Returns true only when the user watched to the end
-  /// and earned the reward. Never throws (returns false on any failure).
+  /// Requests a Poki-served rewarded break; true only when Poki awards it.
   static Future<bool> rewardedBreak() async {
     final sdk = _poki;
     if (sdk == null) return false;
